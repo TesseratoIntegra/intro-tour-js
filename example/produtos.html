@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Sistema de Gestao</title>
+    <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css">
+    <link rel="stylesheet" href="../dist/intro-tour.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar-nav" id="sidebar-nav">
+            <div class="logo">Sistema Gestao</div>
+            <ul class="nav-menu" id="nav-menu">
+                <li>
+                    <a href="index.html" id="nav-dashboard">
+                        <span class="icon">&#127968;</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="categorias.html" id="nav-categorias">
+                        <span class="icon">&#128193;</span>
+                        <span>Categorias</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="produtos.html" class="active" id="nav-produtos">
+                        <span class="icon">&#128230;</span>
+                        <span>Produtos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="usuarios.html" id="nav-usuarios">
+                        <span class="icon">&#128100;</span>
+                        <span>Usuarios</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="promocoes.html" id="nav-promocoes">
+                        <span class="icon">&#127873;</span>
+                        <span>Promocoes</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header" id="page-header">
+                <div>
+                    <h1>Produtos</h1>
+                    <span class="breadcrumb">Gerencie o catalogo de produtos</span>
+                </div>
+                <button class="btn btn-primary" id="start-tour">
+                    <span>&#127919;</span> Iniciar Tour
+                </button>
+            </div>
+
+            <!-- Form: Novo Produto -->
+            <div class="content-card" id="form-novo-produto">
+                <div class="card-header">
+                    <h2>Novo Produto</h2>
+                </div>
+                <form id="produto-form">
+                    <div class="form-grid">
+                        <div>
+                            <div class="form-group" id="campo-nome">
+                                <label for="produto-nome">Nome do Produto *</label>
+                                <input type="text" id="produto-nome" placeholder="Ex: Camiseta Basica" required>
+                            </div>
+                            <div class="form-group" id="campo-descricao">
+                                <label for="produto-descricao">Descricao</label>
+                                <textarea id="produto-descricao" placeholder="Descreva o produto..." rows="3"></textarea>
+                            </div>
+                            <div class="form-group" id="campo-categoria">
+                                <label for="produto-categoria">Categoria *</label>
+                                <select id="produto-categoria" required>
+                                    <!-- Populado dinamicamente pelo crud.js -->
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form-row" id="campos-preco-estoque">
+                                <div class="form-group">
+                                    <label for="produto-preco">Preco (R$) *</label>
+                                    <input type="number" id="produto-preco" placeholder="0,00" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="produto-estoque">Estoque *</label>
+                                    <input type="number" id="produto-estoque" placeholder="0" required>
+                                </div>
+                            </div>
+                            <div class="form-group" id="campo-sku">
+                                <label for="produto-sku">SKU / Codigo</label>
+                                <input type="text" id="produto-sku" placeholder="Ex: PROD-001">
+                            </div>
+                            <div class="form-group" id="campo-status">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="produto-ativo" checked>
+                                    <label for="produto-ativo">Produto ativo</label>
+                                </div>
+                                <div class="checkbox-group" style="margin-top: 0.5rem;">
+                                    <input type="checkbox" id="produto-destaque">
+                                    <label for="produto-destaque">Produto em destaque</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions" id="form-buttons">
+                        <button type="button" class="btn btn-secondary">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Cadastrar Produto</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Lista de Produtos -->
+            <div class="content-card" id="lista-produtos">
+                <div class="card-header">
+                    <h2>Produtos Cadastrados</h2>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Categoria</th>
+                                <th>Preco</th>
+                                <th>Estoque</th>
+                                <th>Status</th>
+                                <th>Acoes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Renderizado dinamicamente pelo crud.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Tour Controls -->
+    <div class="tour-controls">
+        <button class="btn btn-secondary" id="reset-tour">Resetar Tour</button>
+    </div>
+
+    <!-- Tour Status -->
+    <div class="tour-status" id="tour-status">
+        <span class="status-dot"></span>
+        <span>Tour pronto</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+    <script src="../dist/intro-tour.umd.js"></script>
+    <script src="crud.js"></script>
+    <script src="demo.js"></script>
+</body>
+</html>

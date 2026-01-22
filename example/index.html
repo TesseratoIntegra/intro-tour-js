@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Gestao</title>
+    <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css">
+    <link rel="stylesheet" href="../dist/intro-tour.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar-nav" id="sidebar-nav">
+            <div class="logo">Sistema Gestao</div>
+            <ul class="nav-menu" id="nav-menu">
+                <li>
+                    <a href="index.html" class="active" id="nav-dashboard">
+                        <span class="icon">&#127968;</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="categorias.html" id="nav-categorias">
+                        <span class="icon">&#128193;</span>
+                        <span>Categorias</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="produtos.html" id="nav-produtos">
+                        <span class="icon">&#128230;</span>
+                        <span>Produtos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="usuarios.html" id="nav-usuarios">
+                        <span class="icon">&#128100;</span>
+                        <span>Usuarios</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="promocoes.html" id="nav-promocoes">
+                        <span class="icon">&#127873;</span>
+                        <span>Promocoes</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header" id="page-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <span class="breadcrumb">Visao geral do sistema</span>
+                </div>
+                <button class="btn btn-primary" id="start-tour">
+                    <span>&#127919;</span> Iniciar Tour
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <section class="cards-grid" id="stats-section">
+                <div class="stat-card" id="stat-categorias">
+                    <div class="icon-box blue">&#128193;</div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Categorias</p>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-produtos">
+                    <div class="icon-box green">&#128230;</div>
+                    <div class="stat-info">
+                        <h3>148</h3>
+                        <p>Produtos</p>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-usuarios">
+                    <div class="icon-box orange">&#128100;</div>
+                    <div class="stat-info">
+                        <h3>24</h3>
+                        <p>Usuarios</p>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-promocoes">
+                    <div class="icon-box purple">&#127873;</div>
+                    <div class="stat-info">
+                        <h3>5</h3>
+                        <p>Promocoes Ativas</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <div class="content-card" id="quick-actions">
+                <div class="card-header">
+                    <h2>Acoes Rapidas</h2>
+                </div>
+                <div class="cards-grid">
+                    <a href="categorias.html" class="stat-card" id="action-nova-categoria" style="text-decoration: none; cursor: pointer;">
+                        <div class="icon-box blue">&#10133;</div>
+                        <div class="stat-info">
+                            <h3 style="font-size: 1rem;">Nova Categoria</h3>
+                            <p>Criar uma nova categoria</p>
+                        </div>
+                    </a>
+                    <a href="produtos.html" class="stat-card" style="text-decoration: none; cursor: pointer;">
+                        <div class="icon-box green">&#10133;</div>
+                        <div class="stat-info">
+                            <h3 style="font-size: 1rem;">Novo Produto</h3>
+                            <p>Cadastrar um produto</p>
+                        </div>
+                    </a>
+                    <a href="usuarios.html" class="stat-card" style="text-decoration: none; cursor: pointer;">
+                        <div class="icon-box orange">&#10133;</div>
+                        <div class="stat-info">
+                            <h3 style="font-size: 1rem;">Novo Usuario</h3>
+                            <p>Adicionar usuario</p>
+                        </div>
+                    </a>
+                    <a href="promocoes.html" class="stat-card" style="text-decoration: none; cursor: pointer;">
+                        <div class="icon-box purple">&#10133;</div>
+                        <div class="stat-info">
+                            <h3 style="font-size: 1rem;">Nova Promocao</h3>
+                            <p>Criar uma promocao</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="content-card" id="recent-activity">
+                <div class="card-header">
+                    <h2>Atividade Recente</h2>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Acao</th>
+                                <th>Usuario</th>
+                                <th>Data</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Produto "Camiseta Azul" criado</td>
+                                <td>Admin</td>
+                                <td>Hoje, 14:30</td>
+                                <td><span class="badge badge-success">Concluido</span></td>
+                            </tr>
+                            <tr>
+                                <td>Categoria "Vestuario" atualizada</td>
+                                <td>Maria</td>
+                                <td>Hoje, 11:15</td>
+                                <td><span class="badge badge-success">Concluido</span></td>
+                            </tr>
+                            <tr>
+                                <td>Promocao "Black Friday" iniciada</td>
+                                <td>Joao</td>
+                                <td>Ontem, 18:00</td>
+                                <td><span class="badge badge-warning">Em andamento</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Tour Controls -->
+    <div class="tour-controls">
+        <button class="btn btn-secondary" id="reset-tour">Resetar Tour</button>
+    </div>
+
+    <!-- Tour Status -->
+    <div class="tour-status" id="tour-status">
+        <span class="status-dot"></span>
+        <span>Tour pronto</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+    <script src="../dist/intro-tour.umd.js"></script>
+    <script src="demo.js"></script>
+</body>
+</html>

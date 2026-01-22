@@ -1,0 +1,59 @@
+{
+  "name": "intro-tour-js",
+  "version": "1.0.0",
+  "description": "Advanced guided tour library built on Intro.js - works with any framework",
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/intro-tour.cjs.js",
+  "module": "dist/intro-tour.esm.js",
+  "browser": "dist/intro-tour.umd.js",
+  "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/intro-tour.esm.js",
+      "require": "./dist/intro-tour.cjs.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./styles": "./dist/intro-tour.css",
+    "./dist/intro-tour.css": "./dist/intro-tour.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rollup -c && npm run build:css",
+    "build:css": "node -e \"require('fs').mkdirSync('dist', {recursive:true}); require('fs').copyFileSync('src/styles/intro-tour.css', 'dist/intro-tour.css');\"",
+    "dev": "rollup -c -w",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "intro.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-typescript": "^11.1.6",
+    "rollup": "^4.9.0",
+    "tslib": "^2.6.2",
+    "typescript": "^5.3.3"
+  },
+  "keywords": [
+    "tour",
+    "guide",
+    "intro",
+    "introjs",
+    "onboarding",
+    "walkthrough",
+    "tutorial",
+    "help",
+    "javascript",
+    "typescript",
+    "angular",
+    "react",
+    "vue"
+  ],
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

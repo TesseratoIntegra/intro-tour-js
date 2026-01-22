@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorias - Sistema de Gestao</title>
+    <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css">
+    <link rel="stylesheet" href="../dist/intro-tour.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar-nav" id="sidebar-nav">
+            <div class="logo">Sistema Gestao</div>
+            <ul class="nav-menu" id="nav-menu">
+                <li>
+                    <a href="index.html" id="nav-dashboard">
+                        <span class="icon">&#127968;</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="categorias.html" class="active" id="nav-categorias">
+                        <span class="icon">&#128193;</span>
+                        <span>Categorias</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="produtos.html" id="nav-produtos">
+                        <span class="icon">&#128230;</span>
+                        <span>Produtos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="usuarios.html" id="nav-usuarios">
+                        <span class="icon">&#128100;</span>
+                        <span>Usuarios</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="promocoes.html" id="nav-promocoes">
+                        <span class="icon">&#127873;</span>
+                        <span>Promocoes</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header" id="page-header">
+                <div>
+                    <h1>Categorias</h1>
+                    <span class="breadcrumb">Gerencie as categorias de produtos</span>
+                </div>
+                <button class="btn btn-primary" id="start-tour">
+                    <span>&#127919;</span> Iniciar Tour
+                </button>
+            </div>
+
+            <!-- Form: Nova Categoria -->
+            <div class="content-card" id="form-nova-categoria">
+                <div class="card-header">
+                    <h2>Nova Categoria</h2>
+                </div>
+                <form id="categoria-form">
+                    <div class="form-grid">
+                        <div>
+                            <div class="form-group" id="campo-nome">
+                                <label for="categoria-nome">Nome da Categoria *</label>
+                                <input type="text" id="categoria-nome" placeholder="Ex: Eletronicos, Vestuario..." required>
+                            </div>
+                            <div class="form-group" id="campo-descricao">
+                                <label for="categoria-descricao">Descricao</label>
+                                <textarea id="categoria-descricao" placeholder="Descreva a categoria..." rows="4"></textarea>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form-group" id="campo-cor">
+                                <label>Cor de Identificacao</label>
+                                <div class="color-options">
+                                    <div class="color-option selected" style="background: #ef4444;" data-color="#ef4444"></div>
+                                    <div class="color-option" style="background: #f97316;" data-color="#f97316"></div>
+                                    <div class="color-option" style="background: #eab308;" data-color="#eab308"></div>
+                                    <div class="color-option" style="background: #22c55e;" data-color="#22c55e"></div>
+                                    <div class="color-option" style="background: #3b82f6;" data-color="#3b82f6"></div>
+                                    <div class="color-option" style="background: #8b5cf6;" data-color="#8b5cf6"></div>
+                                    <div class="color-option" style="background: #ec4899;" data-color="#ec4899"></div>
+                                    <div class="color-option" style="background: #14b8a6;" data-color="#14b8a6"></div>
+                                </div>
+                            </div>
+                            <div class="form-group" id="campo-status">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="categoria-ativa" checked>
+                                    <label for="categoria-ativa">Categoria ativa</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions" id="form-buttons">
+                        <button type="button" class="btn btn-secondary">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Criar Categoria</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Lista de Categorias -->
+            <div class="content-card" id="lista-categorias">
+                <div class="card-header">
+                    <h2>Categorias Cadastradas</h2>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Cor</th>
+                                <th>Nome</th>
+                                <th>Descricao</th>
+                                <th>Produtos</th>
+                                <th>Status</th>
+                                <th>Acoes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Renderizado dinamicamente pelo crud.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Tour Controls -->
+    <div class="tour-controls">
+        <button class="btn btn-secondary" id="reset-tour">Resetar Tour</button>
+    </div>
+
+    <!-- Tour Status -->
+    <div class="tour-status" id="tour-status">
+        <span class="status-dot"></span>
+        <span>Tour pronto</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+    <script src="../dist/intro-tour.umd.js"></script>
+    <script src="crud.js"></script>
+    <script src="demo.js"></script>
+</body>
+</html>

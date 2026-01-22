@@ -1,0 +1,334 @@
+/**
+ * intro-tour-js - Custom styles for Intro.js
+ * https://github.com/your-username/intro-tour-js
+ */
+
+/* ========================================
+   CSS VARIABLES (Theme)
+   Override these to customize the tour
+   ======================================== */
+:root {
+  --intro-tour-primary: #c9a86c;
+  --intro-tour-primary-hover: #b8956a;
+  --intro-tour-text: #1f2937;
+  --intro-tour-text-muted: #6b7280;
+  --intro-tour-bg: #ffffff;
+  --intro-tour-bg-hover: #f3f4f6;
+  --intro-tour-border: #e5e7eb;
+  --intro-tour-overlay: rgba(0, 0, 0, 0.7);
+  --intro-tour-radius: 12px;
+  --intro-tour-max-width: 400px;
+  --intro-tour-warning-bg: #fef3c7;
+  --intro-tour-warning-color: #d97706;
+}
+
+/* ========================================
+   TOOLTIP BASE STYLES
+   ======================================== */
+.introjs-tooltip {
+  border-radius: var(--intro-tour-radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  max-width: var(--intro-tour-max-width);
+  background: var(--intro-tour-bg);
+}
+
+.introjs-tooltip-title {
+  font-weight: 600;
+  color: var(--intro-tour-text);
+}
+
+.introjs-tooltiptext {
+  color: var(--intro-tour-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ========================================
+   BUTTON STYLES
+   ======================================== */
+.introjs-button {
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  text-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.introjs-button:focus {
+  box-shadow: 0 0 0 3px rgba(201, 168, 108, 0.2);
+}
+
+.introjs-prevbutton {
+  background: var(--intro-tour-bg-hover);
+  color: var(--intro-tour-text);
+  border: 1px solid var(--intro-tour-border);
+}
+
+.introjs-prevbutton:hover {
+  background: var(--intro-tour-border);
+}
+
+.introjs-nextbutton,
+.introjs-donebutton {
+  background: var(--intro-tour-primary);
+  color: white;
+  border: none;
+}
+
+.introjs-nextbutton:hover,
+.introjs-donebutton:hover {
+  background: var(--intro-tour-primary-hover);
+}
+
+.introjs-skipbutton {
+  color: var(--intro-tour-text-muted);
+  font-size: 0.8rem;
+}
+
+.introjs-skipbutton:hover {
+  color: var(--intro-tour-text);
+}
+
+/* Progress bar */
+.introjs-progressbar {
+  background: var(--intro-tour-primary);
+}
+
+/* ========================================
+   HIGHLIGHT STYLES
+   ======================================== */
+.introjs-helperLayer {
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--intro-tour-primary), 0 0 0 5000px var(--intro-tour-overlay);
+  pointer-events: none !important;
+}
+
+.introjs-overlay {
+  pointer-events: none !important;
+}
+
+.introjs-showElement {
+  z-index: 9999999 !important;
+  position: relative !important;
+  pointer-events: auto !important;
+}
+
+.introjs-relativePosition {
+  pointer-events: auto !important;
+}
+
+.introjs-tooltipReferenceLayer {
+  pointer-events: auto !important;
+}
+
+/* ========================================
+   REQUIRED ACTION STEP
+   Add tooltipClass: 'introjs-require-action'
+   ======================================== */
+.introjs-require-action .introjs-nextbutton {
+  display: none !important;
+}
+
+.introjs-require-action::after {
+  content: 'Complete the action to continue';
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--intro-tour-warning-bg);
+  color: var(--intro-tour-warning-color);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Pulse animation for required action */
+@keyframes introTourPulse {
+  0% { box-shadow: 0 0 0 2px var(--intro-tour-primary), 0 0 0 5000px var(--intro-tour-overlay); }
+  50% { box-shadow: 0 0 0 6px var(--intro-tour-primary), 0 0 0 5000px var(--intro-tour-overlay); }
+  100% { box-shadow: 0 0 0 2px var(--intro-tour-primary), 0 0 0 5000px var(--intro-tour-overlay); }
+}
+
+.introjs-require-action + .introjs-helperLayer {
+  animation: introTourPulse 1.5s ease-in-out infinite;
+}
+
+/* ========================================
+   MODAL DURING TOUR
+   ======================================== */
+body.introjs-open .modal-overlay {
+  z-index: 10000001 !important;
+  pointer-events: auto !important;
+}
+
+body.introjs-open .modal {
+  z-index: 10000002 !important;
+  position: relative;
+  pointer-events: auto !important;
+}
+
+body.introjs-open .modal-body {
+  position: relative;
+  z-index: 10000003 !important;
+}
+
+body.introjs-open .modal-body input,
+body.introjs-open .modal-body textarea,
+body.introjs-open .modal-body select,
+body.introjs-open .modal-body button,
+body.introjs-open .modal-body .btn {
+  position: relative;
+  z-index: 10000004 !important;
+  pointer-events: auto !important;
+}
+
+body.introjs-open .modal-header {
+  pointer-events: auto !important;
+}
+
+body.introjs-open .modal-header button {
+  pointer-events: auto !important;
+}
+
+/* ========================================
+   HIGHLIGHTED MODAL
+   ======================================== */
+.intro-tour-highlighted-modal,
+.modal.intro-tour-highlighted-modal {
+  z-index: 9999999 !important;
+  position: relative !important;
+  pointer-events: auto !important;
+  box-shadow: 0 0 0 4px var(--intro-tour-primary), 0 20px 60px rgba(0, 0, 0, 0.4) !important;
+  animation: introTourModalPulse 2s ease-in-out infinite !important;
+}
+
+.modal-overlay:has(.intro-tour-highlighted-modal) {
+  background: transparent !important;
+  z-index: 9999998 !important;
+  pointer-events: none !important;
+}
+
+.modal-overlay:has(.intro-tour-highlighted-modal) .modal {
+  pointer-events: auto !important;
+}
+
+@keyframes introTourModalPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px var(--intro-tour-primary), 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px var(--intro-tour-primary), 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.introjs-modal-step {
+  max-width: 380px !important;
+}
+
+.introjs-modal-step .introjs-tooltiptext {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.introjs-modal-step .introjs-tooltiptext strong {
+  color: var(--intro-tour-primary);
+}
+
+/* ========================================
+   CONGRATULATIONS TOAST
+   ======================================== */
+.intro-tour-complete-toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--intro-tour-bg);
+  padding: 2.5rem 3rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  z-index: 10000001;
+  animation: introTourCompleteIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.intro-tour-complete-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--intro-tour-primary), var(--intro-tour-primary-hover));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  animation: introTourIconBounce 0.6s ease 0.3s;
+}
+
+.intro-tour-complete-icon svg {
+  width: 40px;
+  height: 40px;
+  color: white;
+}
+
+.intro-tour-complete-toast h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--intro-tour-text);
+  margin: 0 0 0.5rem 0;
+}
+
+.intro-tour-complete-toast p {
+  color: var(--intro-tour-text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0 0 1.5rem 0;
+}
+
+.intro-tour-btn-close {
+  background: var(--intro-tour-primary);
+  color: white;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.intro-tour-btn-close:hover {
+  background: var(--intro-tour-primary-hover);
+  transform: translateY(-2px);
+}
+
+.intro-tour-complete-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10000000;
+  animation: introTourFadeIn 0.3s ease;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes introTourCompleteIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes introTourIconBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes introTourFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
