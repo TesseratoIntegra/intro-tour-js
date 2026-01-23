@@ -55,9 +55,6 @@
                     <h1>Dashboard</h1>
                     <span class="breadcrumb">Visao geral do sistema</span>
                 </div>
-                <button class="btn btn-primary" id="start-tour">
-                    <span>&#127919;</span> Iniciar Tour
-                </button>
             </div>
 
             <!-- Stats Cards -->
@@ -172,18 +169,60 @@
 
     <!-- Tour Controls -->
     <div class="tour-controls">
-        <button class="btn btn-secondary" id="reset-tour">Resetar Tour</button>
-    </div>
-
-    <!-- Tour Status -->
-    <div class="tour-status" id="tour-status">
-        <span class="status-dot"></span>
-        <span>Tour pronto</span>
+        <button class="btn btn-primary" id="open-builder">🎯 Tour Builder</button>
     </div>
 
     <!-- Scripts -->
     <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
     <script src="../dist/intro-tour.umd.js"></script>
-    <script src="demo.js"></script>
+
+    <!-- Tour Builder Loader -->
+    <script>
+        (function() {
+            function loadBuilder() {
+                // Carregar CSS
+                if (!document.querySelector('link[href*="tour-builder.css"]')) {
+                    const link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = 'builder/tour-builder.css';
+                    document.head.appendChild(link);
+                }
+
+                // Carregar JS
+                if (!window.TourBuilder) {
+                    const script = document.createElement('script');
+                    script.src = 'builder/tour-builder.js';
+                    script.onload = function() {
+                        window._tourBuilder = new TourBuilder();
+                        window._tourBuilderLoaded = true;
+                        const btn = document.getElementById('open-builder');
+                        if (btn) btn.textContent = '✕ Fechar Builder';
+                    };
+                    document.body.appendChild(script);
+                } else {
+                    window._tourBuilder = new TourBuilder();
+                    window._tourBuilderLoaded = true;
+                    const btn = document.getElementById('open-builder');
+                    if (btn) btn.textContent = '✕ Fechar Builder';
+                }
+            }
+
+            // Auto-load se estava aberto
+            if (sessionStorage.getItem('tour_builder_open') === 'true') {
+                loadBuilder();
+            }
+
+            // Botão toggle
+            document.getElementById('open-builder')?.addEventListener('click', function() {
+                if (window._tourBuilderLoaded) {
+                    window._tourBuilder.destroy();
+                    window._tourBuilderLoaded = false;
+                    this.textContent = '🎯 Tour Builder';
+                    return;
+                }
+                loadBuilder();
+            });
+        })();
+    </script>
 </body>
 </html>

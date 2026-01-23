@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Builder - Editor Visual de Tours</title>
+    <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css">
+    <link rel="stylesheet" href="tour-builder.css">
+    <style>
+        /* Reset e Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .builder-page {
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .builder-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Hero */
+        .builder-hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(201, 168, 108, 0.1), rgba(201, 168, 108, 0.05));
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(201, 168, 108, 0.2);
+        }
+
+        .builder-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .builder-hero p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        /* Bookmarklet */
+        .bookmarklet-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bookmarklet-box {
+            background: linear-gradient(135deg, #c9a86c, #a08050);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1a1a2e;
+            font-weight: 600;
+            cursor: grab;
+            user-select: none;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(201, 168, 108, 0.3);
+        }
+
+        .bookmarklet-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(201, 168, 108, 0.4);
+        }
+
+        .bookmarklet-box:active {
+            cursor: grabbing;
+        }
+
+        .bookmarklet-hint {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Botão Testar Aqui */
+        .btn-test {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn-test:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Instructions */
+        .instructions {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .instructions h2 {
+            color: #c9a86c;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .instructions ol {
+            padding-left: 1.5rem;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .instructions li {
+            margin-bottom: 0.75rem;
+        }
+
+        .instructions li strong {
+            color: white;
+        }
+
+        .instructions code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.85rem;
+            color: #c9a86c;
+        }
+
+        /* Demo Area */
+        .demo-area {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .demo-area h2 {
+            color: #c9a86c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .demo-area > p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Demo Form */
+        .demo-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .demo-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .demo-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #c9a86c;
+            box-shadow: 0 0 0 3px rgba(201, 168, 108, 0.15);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        /* Demo Buttons */
+        .demo-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #c9a86c;
+            color: #1a1a2e;
+        }
+
+        .btn-primary:hover {
+            background: #b8956a;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-success {
+            background: #22c55e;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        /* Demo Cards */
+        .demo-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .demo-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .demo-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #c9a86c;
+            transform: translateY(-2px);
+        }
+
+        .demo-card-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .demo-card-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .demo-card-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Footer */
+        .builder-footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .builder-footer a {
+            color: #c9a86c;
+            text-decoration: none;
+        }
+
+        .builder-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="builder-page">
+        <div class="builder-container">
+            <!-- Hero -->
+            <div class="builder-hero">
+                <h1>🎯 Tour Builder</h1>
+                <p>
+                    Crie tours interativos em qualquer site de forma visual, sem programar.
+                    Arraste o botão abaixo para a barra de favoritos para começar.
+                </p>
+                <div class="bookmarklet-section">
+                    <a href="javascript:(function(){if(window._tourBuilderLoaded){window._tourBuilder&&window._tourBuilder.destroy();window._tourBuilderLoaded=false;return}var s=document.createElement('script');s.src='bookmarklet.js?'+Date.now();document.body.appendChild(s)})();"
+                       class="bookmarklet-box"
+                       title="Arraste para a barra de favoritos"
+                       onclick="event.preventDefault(); alert('Arraste este botão para a barra de favoritos do navegador!')">
+                        🎯 Tour Builder
+                    </a>
+                    <span class="bookmarklet-hint">↑ Arraste para a barra de favoritos</span>
+                    <button class="btn-test" id="btn-test-here">
+                        Ou clique aqui para testar nesta página
+                    </button>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                <h2>📖 Como Usar</h2>
+                <ol>
+                    <li><strong>Instale o bookmarklet:</strong> Arraste o botão dourado para sua barra de favoritos</li>
+                    <li><strong>Abra qualquer site:</strong> Navegue até a página onde deseja criar o tour</li>
+                    <li><strong>Clique no bookmarklet:</strong> O painel do Tour Builder aparecerá na lateral direita</li>
+                    <li><strong>Adicione steps:</strong> Clique em <code>+ Novo Step</code> e selecione elementos da página</li>
+                    <li><strong>Configure:</strong> Adicione título, descrição e tipo de ação para cada step</li>
+                    <li><strong>Teste:</strong> Use o botão <code>Preview</code> para visualizar seu tour</li>
+                    <li><strong>Exporte:</strong> Salve seu tour como JSON para usar em produção</li>
+                </ol>
+            </div>
+
+            <!-- Demo Area -->
+            <div class="demo-area">
+                <h2>🧪 Área de Teste</h2>
+                <p>
+                    Use os elementos abaixo para testar o Tour Builder.
+                    Clique em "Testar nesta página" acima e crie um tour de exemplo.
+                </p>
+
+                <div class="demo-form">
+                    <div class="demo-row">
+                        <div class="form-group" id="demo-nome">
+                            <label for="input-nome">Nome</label>
+                            <input type="text" id="input-nome" placeholder="Digite seu nome">
+                        </div>
+                        <div class="form-group" id="demo-email">
+                            <label for="input-email">Email</label>
+                            <input type="email" id="input-email" placeholder="seu@email.com">
+                        </div>
+                    </div>
+
+                    <div class="demo-row">
+                        <div class="form-group" id="demo-categoria">
+                            <label for="select-categoria">Categoria</label>
+                            <select id="select-categoria">
+                                <option value="">Selecione uma categoria</option>
+                                <option value="tech">Tecnologia</option>
+                                <option value="design">Design</option>
+                                <option value="marketing">Marketing</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="demo-prioridade">
+                            <label for="select-prioridade">Prioridade</label>
+                            <select id="select-prioridade">
+                                <option value="low">Baixa</option>
+                                <option value="medium">Média</option>
+                                <option value="high">Alta</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="demo-descricao">
+                        <label for="textarea-descricao">Descrição</label>
+                        <textarea id="textarea-descricao" placeholder="Descreva os detalhes..."></textarea>
+                    </div>
+
+                    <div class="demo-buttons" id="demo-actions">
+                        <button class="btn btn-primary" id="btn-salvar">💾 Salvar</button>
+                        <button class="btn btn-secondary" id="btn-cancelar">Cancelar</button>
+                        <button class="btn btn-success" id="btn-enviar">📤 Enviar</button>
+                        <button class="btn btn-danger" id="btn-excluir">🗑️ Excluir</button>
+                    </div>
+                </div>
+
+                <!-- Demo Cards -->
+                <div class="demo-cards">
+                    <div class="demo-card" id="card-dashboard">
+                        <div class="demo-card-icon">📊</div>
+                        <div class="demo-card-title">Dashboard</div>
+                        <div class="demo-card-desc">Visualize métricas</div>
+                    </div>
+                    <div class="demo-card" id="card-usuarios">
+                        <div class="demo-card-icon">👥</div>
+                        <div class="demo-card-title">Usuários</div>
+                        <div class="demo-card-desc">Gerencie contas</div>
+                    </div>
+                    <div class="demo-card" id="card-config">
+                        <div class="demo-card-icon">⚙️</div>
+                        <div class="demo-card-title">Configurações</div>
+                        <div class="demo-card-desc">Ajuste opções</div>
+                    </div>
+                    <div class="demo-card" id="card-ajuda">
+                        <div class="demo-card-icon">❓</div>
+                        <div class="demo-card-title">Ajuda</div>
+                        <div class="demo-card-desc">Tire dúvidas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="builder-footer">
+                <p>
+                    Tour Builder faz parte da biblioteca
+                    <a href="https://github.com/example/intro-tour-js" target="_blank">intro-tour-js</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+    <script src="tour-builder.js"></script>
+    <script>
+        // Botão para testar aqui
+        document.getElementById('btn-test-here').addEventListener('click', function() {
+            if (window._tourBuilderLoaded) {
+                window._tourBuilder.destroy();
+                window._tourBuilderLoaded = false;
+            } else {
+                window._tourBuilder = new TourBuilder();
+                window._tourBuilderLoaded = true;
+            }
+        });
+
+        // Feedback nos botões de demo
+        document.querySelectorAll('.demo-buttons .btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const action = this.textContent;
+                console.log('Ação:', action);
+            });
+        });
+
+        // Feedback nos cards de demo
+        document.querySelectorAll('.demo-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.demo-card-title').textContent;
+                console.log('Card clicado:', title);
+            });
+        });
+    </script>
+</body>
+</html>

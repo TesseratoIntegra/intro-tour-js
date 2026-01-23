@@ -55,9 +55,6 @@
                     <h1>Promocoes</h1>
                     <span class="breadcrumb">Gerencie as campanhas promocionais</span>
                 </div>
-                <button class="btn btn-primary" id="start-tour">
-                    <span>&#127919;</span> Iniciar Tour
-                </button>
             </div>
 
             <!-- Form: Nova Promocao -->
@@ -184,20 +181,28 @@
         </main>
     </div>
 
-    <!-- Tour Controls -->
-    <div class="tour-controls">
-        <button class="btn btn-secondary" id="reset-tour">Resetar Tour</button>
-    </div>
-
-    <!-- Tour Status -->
-    <div class="tour-status" id="tour-status">
-        <span class="status-dot"></span>
-        <span>Tour pronto</span>
-    </div>
-
     <!-- Scripts -->
     <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
     <script src="../dist/intro-tour.umd.js"></script>
-    <script src="demo.js"></script>
+    <!-- Tour Builder Auto-Load -->
+    <script>
+        (function() {
+            if (sessionStorage.getItem('tour_builder_open') === 'true') {
+                if (!document.querySelector('link[href*="tour-builder.css"]')) {
+                    const link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = 'builder/tour-builder.css';
+                    document.head.appendChild(link);
+                }
+                const script = document.createElement('script');
+                script.src = 'builder/tour-builder.js';
+                script.onload = function() {
+                    window._tourBuilder = new TourBuilder();
+                    window._tourBuilderLoaded = true;
+                };
+                document.body.appendChild(script);
+            }
+        })();
+    </script>
 </body>
 </html>
