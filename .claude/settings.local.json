@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm add:*)",
+      "Bash(pnpm link:*)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\marketing11\\Desktop\\projetos\\ramais-chiaperini\\ramaischiaperini-frontend\\src\\pages"
+    ]
+  }
+}
